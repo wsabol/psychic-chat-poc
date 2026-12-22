@@ -115,7 +115,8 @@ router.post('/ask', authenticateToken, async (req, res) => {
         // Call OpenAI
     const openaiClient = getOpenAIClient();
     const completion = await openaiClient.chat.completions.create({
-      model: 'gpt-4o-mini',
+      model: 'gpt-6-luna',
+      reasoning_effort: "none",
       messages: [
         {
           role: 'system',
@@ -124,7 +125,7 @@ router.post('/ask', authenticateToken, async (req, res) => {
         ...messages
       ],
       temperature: 0.7,
-      max_tokens: 500
+      max_completion_tokens: 500
     });
 
     const assistantResponse = completion.choices[0].message.content;
