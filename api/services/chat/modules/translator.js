@@ -27,7 +27,8 @@ export async function translateContent(text, targetLanguage = 'en-US') {
         const targetLangName = languageNames[targetLanguage] || 'English';
 
         const translationCompletion = await client.chat.completions.create({
-            model: "gpt-4o-mini",
+            model: "gpt-6-luna",
+            reasoning_effort: "none",
             messages: [
                 {
                     role: "system",

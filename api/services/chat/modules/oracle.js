@@ -58,7 +58,8 @@ export async function callOracle(systemPrompt, messageHistory, userMessage, gene
       // Simple single response for cases that don't need brief version
       const completion = await Promise.race([
         openaiClient.chat.completions.create({
-          model: "gpt-4o-mini",
+          model: "gpt-6-luna",
+          reasoning_effort: "none",
           messages: [
             { role: "system", content: systemPrompt },
             ...reversedHistory,
@@ -95,7 +96,8 @@ IMPORTANT:
     
     const completion = await Promise.race([
       openaiClient.chat.completions.create({
-        model: "gpt-4o-mini",
+        model: "gpt-6-luna",
+        reasoning_effort: "none",
         messages: [
           { role: "system", content: enhancedPrompt },
           ...reversedHistory,
