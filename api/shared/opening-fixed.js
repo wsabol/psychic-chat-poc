@@ -48,7 +48,8 @@ Generate a mystical, warm, and unique opening message. Make it feel like an auth
 
     const openaiClient = getOpenAIClient();
     const response = await openaiClient.chat.completions.create({
-        model: "gpt-4-turbo",
+        model: "gpt-6-luna",
+        reasoning_effort: "none",
         messages: [
             { role: "system", content: systemPrompt },
             { role: "user", content: userPrompt },
